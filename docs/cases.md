@@ -1,6 +1,6 @@
 # Final Take 制作案例
 
-[下载完整宣传片 V19（定稿）](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19.mp4) · [下载全部案例片段](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/tag/v0.6.1)
+[下载完整宣传片 V19 · 4K 60p](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19-4K60.mp4) · [下载全部案例片段](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/tag/v0.6.1)
 
 成片是 1 分 03 秒的中文横版宣传片，使用 OpenMotion 制作。下面的时间码对应 V19，片段展示各自的剪辑和动效选择。
 
