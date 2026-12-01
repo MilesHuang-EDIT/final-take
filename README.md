@@ -2,7 +2,11 @@
 
 Final Take 是一个基于 [Agent Skills 开放标准](https://agentskills.io/specification) 的视频制作 Skill。提供一个想法或已有素材，Agent 会和你确认想做的视频，从画面方案、分镜和样段做到成片。也可以直接精剪口播、录屏教程和已有剪映草稿，按需交付 MP4 或可编辑工程。
 
-**[第一次使用](docs/getting-started.md)** · **[观看宣传片](#宣传片)** · **[查看案例](#制作案例)** · [安装 Final Take 插件](docs/plugin.md)
+**[先看流程](#制作流程)** · **[第一次使用](docs/getting-started.md)** · **[观看宣传片](#宣传片)** · **[查看案例](#制作案例)** · [安装 Final Take 插件](docs/plugin.md)
+
+## 制作流程
+
+![Final Take 制作流程图。新片先确认目的、规格、素材和预览。已有片直接从指定改动开始。](docs/workflow-map.png)
 
 ## 宣传片
 
