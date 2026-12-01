@@ -1,0 +1,27 @@
+# Final Take 插件
+
+插件提供一个有名字的安装和启动入口。启动提示直接进入 Final Take 的制作流程，独立 Skill 仍可用于支持 Agent Skills 的其他客户端。
+
+## 在 ChatGPT 桌面版试用
+
+1. 下载并解压 [Final Take 插件包](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Plugin-v0.6.1.zip)。
+2. 在解压目录运行下面的命令，把随包附带的插件目录添加到本地 marketplace。
+
+   ```sh
+   codex plugin marketplace add ./Final-Take-Plugin-v0.6.1
+   ```
+
+3. 打开 ChatGPT 桌面版的插件目录，在「Final Take」来源中找到并安装 **Final Take**。如果插件目录没有立即刷新，重新打开桌面客户端。
+4. 新开聊天，选中 Final Take，发送「用 Final Take 帮我做一条视频」。首次设置也可以从插件的设置入口开始。没有提供制作目标时，预期先看到「第 1 步 / 共 4 步」和一条目的问题。
+
+这个插件包通过本地 marketplace 安装。制作阶段根据你要做的视频调用当前环境可用的工具。如果你在使用 Claude Code、Cursor 或其他支持 Agent Skills 的主机，可以按 [第一次使用](getting-started.md#1-怎样安装并开始) 安装独立 Skill。
+
+## 从仓库重建插件
+
+插件使用仓库根目录的 Skill 和引用文件。修改入口规则后，用下面的命令重新打包。
+
+```sh
+python3 scripts/build_plugin.py /tmp/final-take-dist
+```
+
+[OpenAI 的插件打包与本地安装说明](https://developers.openai.com/plugins/build/plugins)

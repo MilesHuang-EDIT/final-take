@@ -6,6 +6,8 @@
 
 可以让 Agent 协助安装，也可以在 GitHub 点 **Code → Download ZIP**，解压后把文件夹改名为 `video-workflow-guide`。保留整个文件夹，并确认打开它就能看到 `SKILL.md`。下表列的是把 Skill 装到当前项目的方法。
 
+使用支持本地插件的 ChatGPT 桌面版时，可以从 [Final Take 插件入口](plugin.md) 安装。插件与单独安装的 Skill 使用同一套制作流程。
+
 | 你用的客户端 | 把文件夹放到项目的哪里 | 怎样开始 |
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills) | `.agents/skills/video-workflow-guide/` | 输入 `$video-workflow-guide`，再描述想做的视频 |
@@ -22,6 +24,8 @@
 `video-workflow-guide` 是安装和调用时使用的名字。已经装过的用户可以更新原来的 Skill。如果还装着旧的「剪映口播与教程视频剪辑」，Final Take 也能承接精剪和剪映草稿交付。
 
 不同客户端可以沿用项目规划、素材整理和分镜流程。实际制作、播放预览、渲染导出及剪映交接，按你的任务检查当前环境能调用哪些工具。[按需安装入口](../references/install-on-demand.md)
+
+如果你只说「用这个 skill 帮我做视频」，第一条回复应该是「第 1 步 / 共 4 步」的目的问题。仓库链接可以用来安装或读取 Skill。要开始新片，在当前客户端明确调用已安装的 Final Take，或请 Agent 先读取仓库根目录的 `SKILL.md` 并按它执行。
 
 ## 2. 跟着对话走四步
 
