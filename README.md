@@ -1,12 +1,16 @@
 # Final Take · v0.6.1
 
-Final Take 是一个基于 [Agent Skills 开放标准](https://agentskills.io/specification) 的视频制作 Skill。提供一个想法或已有素材，Agent 会和你确认想做的视频，从画面方案、分镜和样段做到成片。也可以直接精剪口播、录屏教程和已有剪映草稿，按需交付 MP4 或可编辑工程。
+**聊一聊，做一条视频。**
 
-**[先看流程](#制作流程)** · **[第一次使用](docs/getting-started.md)** · **[观看宣传片](#宣传片)** · **[查看案例](#制作案例)** · [安装 Final Take 插件](docs/plugin.md)
+告诉 Final Take 你想做什么。它会一步步和你确认，先给你看画面方案和一小段试做视频，满意后再做成片。已经录好的口播、教程或剪映草稿也可以接着改。
 
-## 制作流程
+**[开始做第一条视频](#三步开始)** · [观看宣传片](#宣传片)
 
-![Final Take 制作流程图。新片先确认目的、规格、素材和预览。已有片直接从指定改动开始。](docs/workflow-map.png)
+```text
+用 Final Take 帮我做一条视频。
+```
+
+安装后就可以复制这句话试试。Final Take 会先问你想做什么，一次只问一步。有素材可以一起发。
 
 ## 宣传片
 
@@ -14,25 +18,33 @@ V19 · 1 分 03 秒 · 720p 60p 在线预览 · [下载 4K 60p 定稿](https://g
 
 https://github.com/user-attachments/assets/bf16b880-a43d-4b64-b7f4-e957885162ba
 
+## 制作流程
+
+![Final Take 制作流程图。新片先确认目的、规格、素材和预览。已有片直接从指定改动开始。](docs/workflow-map.png)
+
 ## 制作案例
 
 ### 产品片与花字修改
+
+看 J6015 的产品名称和卖点怎样跟着设备镜头出现。
 
 <img src="https://github.com/user-attachments/assets/f5462ef6-f67e-48ef-9c7e-a1cbe09a7cb3" alt="J6015 产品片与花字修改" width="560">
 
 | 教程章节包装 | 口播字幕与 B-roll |
 | --- | --- |
+| 硬件搭建、连接设备、采集示范，怎样用同一套画面风格串起来。 | 口播讲到使用场景时，怎样接入示例画面。 |
 | <img src="https://github.com/user-attachments/assets/f98095b4-44da-4467-b0e5-f1cb055af0a1" alt="SO-ARM 教程章节包装" width="400"> | <img src="https://github.com/user-attachments/assets/3682a595-b6db-4cb3-a7ac-17bbb1788626" alt="Mesh Network 口播字幕与 B-roll" width="400"> |
 
 | 数据卡片动效 | 横竖画幅适配 |
 | --- | --- |
+| 双机位素材怎样铺成卡片，再收成一叠数据样本。 | 同一支机械臂课程宣传片，横版和竖版分别怎么排。 |
 | <img src="https://github.com/user-attachments/assets/509884b8-6221-4800-9f8c-b3d3500fabaf" alt="机械臂数据卡片动效" width="400"> | <img src="https://github.com/user-attachments/assets/823d37dd-bde0-4052-9b8f-c00ec7e07205" alt="机械臂课程横竖画幅适配" width="400"> |
 
 [查看案例说明与时间码](docs/cases.md)
 
 ## 三步开始
 
-1. **安装。** 在支持 Agent Skills 的客户端里发送下面这句话，也可以[按你使用的客户端手动安装](docs/getting-started.md#1-怎样安装并开始)。
+1. **安装 Final Take。** 用 Codex 桌面端可以[安装 Final Take 插件](docs/plugin.md)。用其他支持 Agent Skills 的客户端，可以[按客户端安装 Skill](docs/getting-started.md#1-怎样安装并开始)，也可以把下面这句话发给它。
 
    ```text
    请从 https://github.com/MilesHuang-EDIT/video-workflow-guide 安装 Final Take。SKILL.md 在仓库根目录（路径 .），请按当前客户端的方式安装整个目录，目录名用 video-workflow-guide。
@@ -44,7 +56,7 @@ https://github.com/user-attachments/assets/bf16b880-a43d-4b64-b7f4-e957885162ba
    用 video-workflow-guide 帮我做一支给新手看的机械臂课程宣传片。横版，中文，大约 1 分钟。我有课程网页、录屏和实拍，想先看几个画面风格。
    ```
 
-   也可以只说「用 Final Take 帮我做一条视频」。收到这句话后，Final Take 会先问你想做什么，每次只问当前一步。已经说清的内容会直接带入。如果你已经明确要看第一版，可以直接告诉它。
+   已经说清的内容会直接带入。如果你已经明确要看第一版，可以直接告诉它。
 
 3. **看一段再决定。** 可以先选静态画面风格，再看分镜和动态样段。样段是一小段可以播放的试做视频，确认字幕、节奏和声音都合适之后，再按你的要求继续做全片。
 
@@ -80,4 +92,4 @@ https://github.com/user-attachments/assets/bf16b880-a43d-4b64-b7f4-e957885162ba
 - [按需安装入口](references/install-on-demand.md) 适用于会话明确提示缺工具时。
 - [工作流程](references/workflow-guide.md)、[已有视频精剪](references/editing-workflow.md) 和 [交付验收](references/delivery-qa.md) 是详细的执行参考。
 
-本仓库的工作流与检查脚本采用 [MIT License](LICENSE)。第三方工具、字体与素材适用各自的条款。
+Final Take 基于 [Agent Skills 开放标准](https://agentskills.io/specification)。本仓库的工作流与检查脚本采用 [MIT License](LICENSE)。第三方工具、字体与素材适用各自的条款。
