@@ -1,8 +1,8 @@
-# Final Take · v0.6
+# Final Take · v0.6.1
 
 Final Take 是一个基于 [Agent Skills 开放标准](https://agentskills.io/specification) 的视频制作 Skill。提供一个想法或已有素材，Agent 会和你确认想做的视频，从画面方案、分镜和样段做到成片。也可以直接精剪口播、录屏教程和已有剪映草稿，按需交付 MP4 或可编辑工程。
 
-**[看完整的第一次使用指南](docs/getting-started.md)** · [查看按需安装的工具](references/install-on-demand.md)
+**[第一次使用](docs/getting-started.md)** · **[观看成片与案例](docs/cases.md)** · [安装 Final Take 插件](docs/plugin.md)
 
 ## 三步开始
 
@@ -18,9 +18,15 @@ Final Take 是一个基于 [Agent Skills 开放标准](https://agentskills.io/sp
    用 video-workflow-guide 帮我做一支给新手看的机械臂课程宣传片。横版，中文，大约 1 分钟。我有课程网页、录屏和实拍，想先看几个画面风格。
    ```
 
+   也可以只说「用 Final Take 帮我做一条视频」。收到这句话后，Final Take 会先问你想做什么，每次只问当前一步。已经说清的内容会直接带入。如果你已经明确要看第一版，可以直接告诉它。
+
 3. **看一段再决定。** 可以先选静态画面风格，再看分镜和动态样段。样段是一小段可以播放的试做视频，确认字幕、节奏和声音都合适之后，再按你的要求继续做全片。
 
 你也可以先说「我只有一个想法」或「我还不知道用横版还是竖版」，让 Agent 根据目标给建议。素材可以混着发，Agent 会在工作副本里整理。首次安装从这一个 Skill 开始，剪映及其他制作工具根据任务需要再安装。
+
+## 制作案例
+
+[Final Take 宣传片 V18](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V18.mp4) 展示如何从一句需求做到可以播放的结果。同一支片里有产品动效、章节教程、口播字幕和 B-roll，以及横竖画幅适配。可以按时间码和单独片段查看每个示例。[打开案例索引](docs/cases.md)
 
 ## 已经录完了？直接说要改什么
 
