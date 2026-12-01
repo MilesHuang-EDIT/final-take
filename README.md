@@ -2,7 +2,29 @@
 
 Final Take 是一个基于 [Agent Skills 开放标准](https://agentskills.io/specification) 的视频制作 Skill。提供一个想法或已有素材，Agent 会和你确认想做的视频，从画面方案、分镜和样段做到成片。也可以直接精剪口播、录屏教程和已有剪映草稿，按需交付 MP4 或可编辑工程。
 
-**[第一次使用](docs/getting-started.md)** · **[观看成片与案例](docs/cases.md)** · [安装 Final Take 插件](docs/plugin.md)
+**[第一次使用](docs/getting-started.md)** · **[观看宣传片](#宣传片)** · **[查看案例](#制作案例)** · [安装 Final Take 插件](docs/plugin.md)
+
+## 宣传片
+
+V19 定稿 · 1 分 03 秒
+
+https://github.com/user-attachments/assets/c2505314-59be-41b4-b351-8fa05eb2b057
+
+## 制作案例
+
+### 产品片与花字修改
+
+<img src="https://github.com/user-attachments/assets/f5462ef6-f67e-48ef-9c7e-a1cbe09a7cb3" alt="J6015 产品片与花字修改" width="560">
+
+| 教程章节包装 | 口播字幕与 B-roll |
+| --- | --- |
+| <img src="https://github.com/user-attachments/assets/f98095b4-44da-4467-b0e5-f1cb055af0a1" alt="SO-ARM 教程章节包装" width="400"> | <img src="https://github.com/user-attachments/assets/3682a595-b6db-4cb3-a7ac-17bbb1788626" alt="Mesh Network 口播字幕与 B-roll" width="400"> |
+
+| 数据卡片动效 | 横竖画幅适配 |
+| --- | --- |
+| <img src="https://github.com/user-attachments/assets/509884b8-6221-4800-9f8c-b3d3500fabaf" alt="机械臂数据卡片动效" width="400"> | <img src="https://github.com/user-attachments/assets/823d37dd-bde0-4052-9b8f-c00ec7e07205" alt="机械臂课程横竖画幅适配" width="400"> |
+
+[查看案例说明与时间码](docs/cases.md)
 
 ## 三步开始
 
@@ -23,10 +45,6 @@ Final Take 是一个基于 [Agent Skills 开放标准](https://agentskills.io/sp
 3. **看一段再决定。** 可以先选静态画面风格，再看分镜和动态样段。样段是一小段可以播放的试做视频，确认字幕、节奏和声音都合适之后，再按你的要求继续做全片。
 
 你也可以先说「我只有一个想法」或「我还不知道用横版还是竖版」，让 Agent 根据目标给建议。素材可以混着发，Agent 会在工作副本里整理。首次安装从这一个 Skill 开始，剪映及其他制作工具根据任务需要再安装。
-
-## 制作案例
-
-[Final Take 宣传片 V19（定稿）](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19.mp4) 展示如何从一句需求做到可以播放的结果。同一支片里有产品动效、章节教程、口播字幕和 B-roll，以及横竖画幅适配。可以按时间码和单独片段查看每个示例。[打开案例索引](docs/cases.md)
 
 ## 已经录完了？直接说要改什么
 
