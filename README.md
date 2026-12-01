@@ -26,7 +26,7 @@ Final Take 是一个基于 [Agent Skills 开放标准](https://agentskills.io/sp
 
 ## 制作案例
 
-[Final Take 宣传片 V18](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V18.mp4) 展示如何从一句需求做到可以播放的结果。同一支片里有产品动效、章节教程、口播字幕和 B-roll，以及横竖画幅适配。可以按时间码和单独片段查看每个示例。[打开案例索引](docs/cases.md)
+[Final Take 宣传片 V19（定稿）](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19.mp4) 展示如何从一句需求做到可以播放的结果。同一支片里有产品动效、章节教程、口播字幕和 B-roll，以及横竖画幅适配。可以按时间码和单独片段查看每个示例。[打开案例索引](docs/cases.md)
 
 ## 已经录完了？直接说要改什么
 
