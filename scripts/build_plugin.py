@@ -1,0 +1,85 @@
+"""Build the Final Take plugin from the standalone Agent Skill."""
+
+import argparse
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
+
+
+REPO = Path(__file__).resolve().parents[1]
+VERSION = "0.6.1"
+SKILL = "video-workflow-guide"
+REPOSITORY = "https://github.com/MilesHuang-EDIT/video-workflow-guide"
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def build(output):
+    output.mkdir(parents=True, exist_ok=True)
+    package_name = f"Final-Take-Plugin-v{VERSION}"
+    archive = output / f"{package_name}.zip"
+    with TemporaryDirectory() as staging:
+        root = Path(staging) / package_name
+        plugin = root / "plugins" / "final-take"
+        interface = {
+            "displayName": "Final Take",
+            "shortDescription": "聊一聊，做一条视频",
+            "longDescription": "从想法或素材开始，逐步确定目标、规格、素材和预览，再做到成片。",
+            "developerName": "MilesHuang-EDIT",
+            "category": "Productivity",
+            "websiteURL": REPOSITORY,
+            "brandColor": "#1E372A",
+            "defaultPrompt": ["用 Final Take 帮我做一条视频。先从第一个没确定的步骤开始。"],
+        }
+        presentation = {"interface": interface, "onboardingSkill": f"./skills/{SKILL}/SKILL.md"}
+        identity = {
+            "name": "final-take",
+            "version": VERSION,
+            "description": "Guide a new video from brief to preview and delivery, or edit an existing project.",
+            "repository": REPOSITORY,
+            "license": "MIT",
+        }
+        write_json(plugin / "plugin.json", {
+            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            **identity,
+            "extensions": {"com.openai": presentation},
+        })
+        write_json(plugin / ".codex-plugin/plugin.json", {
+            **identity, "skills": "./skills/", **presentation,
+        })
+        write_json(root / ".agents/plugins/marketplace.json", {
+            "name": "final-take",
+            "interface": {"displayName": "Final Take"},
+            "plugins": [{
+                "name": "final-take",
+                "source": {"source": "local", "path": "./plugins/final-take"},
+                "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+                "category": "Productivity",
+            }],
+        })
+
+        skill_files = [REPO / name for name in ("SKILL.md", "README.md", "LICENSE")]
+        for folder, suffix in (
+            ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json")
+        ):
+            skill_files.extend(sorted((REPO / folder).glob(suffix)))
+        skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py"))
+        # Keep the references next to the packaged SKILL.md so they also work offline.
+        with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zip_file:
+            for path in sorted(root.rglob("*.json")):
+                zip_file.write(path, path.relative_to(root.parent))
+            for path in skill_files:
+                target = plugin / "skills" / SKILL / path.relative_to(REPO)
+                zip_file.write(path, target.relative_to(root.parent))
+    return archive
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output_dir", type=Path)
+    args = parser.parse_args()
+    print(build(args.output_dir))
