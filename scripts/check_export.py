@@ -29,6 +29,30 @@ def run(command):
     return result
 
 
+def verify_silent_export(path, ffmpeg, ffprobe):
+    source = str(path.resolve(strict=True))
+    probe = run([ffprobe, "-v", "error", "-show_streams", "-of", "json", source])
+    streams = json.loads(probe.stdout)["streams"]
+    if not any(s["codec_type"] == "video" and not s.get("disposition", {}).get("attached_pic")
+               for s in streams):
+        raise ValueError("静音核验失败：没有可交付的视频流")
+    for stream in streams:
+        if stream["codec_type"] != "audio":
+            continue
+        index = stream["index"]
+        scan = run([ffmpeg, "-nostdin", "-hide_banner", "-nostats", "-v", "info", "-xerror",
+                    "-i", source, "-map", f"0:{index}", "-af",
+                    "aformat=sample_fmts=dbl,astats=reset=0:measure_perchannel=none:"
+                    "measure_overall=Peak_level+Number_of_samples", "-f", "null", "-"])
+        # A format change may initialize the filter again. Require silence for every report.
+        peaks = re.findall(r"Peak level dB: (\S+)", scan.stderr)
+        counts = re.findall(r"Number of samples: (\d+)", scan.stderr)
+        if not peaks or len(peaks) != len(counts) or not all(int(n) > 0 for n in counts):
+            raise ValueError(f"待核验静音：音轨 {index} 缺少完整的电平读数")
+        if any(peak != "-inf" for peak in peaks):
+            raise ValueError(f"静音核验失败：音轨 {index} 含非零信号，请复核当前导出")
+
+
 def inspect(args):
     source = str(args.video.resolve(strict=True))
     probe = run([
