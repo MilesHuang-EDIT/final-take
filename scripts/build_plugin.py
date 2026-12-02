@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 SKILL = "video-workflow-guide"
 REPOSITORY = "https://github.com/MilesHuang-EDIT/video-workflow-guide"
 
