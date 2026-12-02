@@ -14,9 +14,9 @@
 
 ## 宣传片
 
-V19 · 1 分 03 秒 · 720p 60p 在线预览 · [下载 4K 60p 定稿](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19-4K60.mp4)
+[下载 4K 60p 定稿](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19-4K60.mp4)
 
-https://github.com/user-attachments/assets/bf16b880-a43d-4b64-b7f4-e957885162ba
+https://github.com/user-attachments/assets/6b15fe0d-1243-4ee8-a19c-225699466e71
 
 ## 制作流程
 
