@@ -20,11 +20,48 @@
 | 文字稳定 | 大标题、字幕、按钮和小标签在慢推或落定时逐项看基线、边缘是否跳动或闪烁。 |
 | 对齐与遮挡 | 在运动中途、落定和退场核对标题框、跟踪标注、穿字线条、字幕与脸／手／点击反馈。 |
 
-在项目记录的 reviews 中为每个实际文件写一条记录：file、version、sha256、下列检查的结果及 notes。notes 写清时间码、观看范围、问题与修后复看结果；首次即通过可记录实看结果。各项实际验证通过填 passed；music_energy 仅在本版未用 BGM 时可填 no_bgm。playback 指按最终声音设置连续播放（样段全段；成片全长），creative 指关键接点和信息揭晓，motion/text 分别核对下表。无法播放、试听、文件仍有缺陷时留 pending，返回修订。示例 JSON 的空字段用于填写，禁止推测通过。在 gates.sample 和 final_exports 的每个交付版本上记录 file、version、has_bgm（布尔值）；旧项目首次补齐这些字段。检查脚本核对记录和文件摘要，观看结论由审片者填写。送样前执行 show-sample，此时尚无需用户确认样段；开做全片执行 full，交付成片执行 deliver。reviews 条目的填写示例如下。
+每个样段和每份成片按实际文件、版本和 SHA-256 单独填写一条 `reviews`。在对应的 `gates.sample` 或 `final_exports` 项中填 `has_bgm`（布尔值）和 `audio_intent`（有声填 `audible`，约定静音填 `silent`）。无配乐但有口播、环境声或音效的片子也要试听。
+
+1. **技术检查。** 检查音轨、解码、约定的同步和电平，结果写入 `checks.audio_technical`。静音方案核对无音轨或实际静音信号后也可通过。
+2. **听感。** 对着画面以正常速度完整听最终混音。记录是谁听的、文件指纹、具体时间点，以及当时听到什么、和画面如何配合。有 BGM 时要描述一次实际的声画关系，例如鼓点与揭晓谁先谁后。有声但无配乐时可以记一句口播是否被环境声盖住。可采信的方式有两种：真人带画面听完整混音（`human_av_playback`），或实际接收并审看完整同步音画、可返回逐时段声画观察的工具（`direct_av_review`）。Apple SoundAnalysis、音色/乐器分类、语音转写、音频单独分析、播放器进度及静帧对照均只记入技术检查，组合使用仍不能签发试听结论。只有这类能力时，直接记录「待试听」，安排可用的合格审听再送样。不得为了放行把有声导出改记为静音，或把试听任务默认转嫁给用户。
+3. **记录结论。** 全片播放、创意、动作、文字各自通过后填 `passed`。有配乐并完成音乐推进试听后，`music_energy` 才填 `passed`。无配乐填 `no_bgm`；约定静音且已核实才将 `listening.status` 填为 `intentional_silence`。未完成时明确告诉用户哪一项待验，不让用户重复回答问卷。
+4. **放行。** 展示样段前运行 `show-sample`，收到用户实际看片认可后运行 `full`。每个交付文件均完成自审后运行 `deliver`。旧项目缺少试听证据时须补验。保留真实的技术检查记录即可。
+
+有声版本的待填记录如下。亲自听完或收到对应文件的审听记录后填写 `listening`，将 `status` 改为 `heard`、`coverage` 改为 `full`。
 
 ```json
-{"file":"preview-v2.mp4","version":"v2","sha256":"填写此文件的实际 SHA-256","checks":{"playback":"pending","creative":"pending","music_energy":"pending","motion":"pending","text":"pending"},"notes":""}
+{
+  "file": "preview-v2.mp4", "version": "v2", "sha256": "",
+  "checks": {"playback":"pending","creative":"pending","motion":"pending","text":"pending","audio_technical":"pending","music_energy":"pending"},
+  "listening": {"status":"pending","method":"","evidence_file":"","coverage":"","sha256":"","reviewer":"","timecode":"","observation":""},
+  "notes": ""
+}
 ```
+
+### 审听出处
+
+`listening.evidence_file` 指向独立的 UTF-8 JSON 文件，路径相对项目记录。保存审听者的原始观察，登记当前文件摘要、审听方式、覆盖范围与来源。真人回复可引用原话并保留可定位的消息；工具需保留实际发送该版完整音画的调用和返回结果。把来源消息 ID、调用 ID 或原始日志的路径与对应位置填入 `source_ref`。逐字复制审听者、时间码、观察到项目的 `listening`。只拿到一段音频、类别清单、截图或无法追溯的转述时不得自行补写凭据。缺少出处的旧记录保留已完成的技术项，试听项须补验。
+
+```json
+{
+  "method": "direct_av_review", "input_kind": "synchronized_video_and_mix",
+  "source_ref": "", "sha256": "", "coverage": "full",
+  "reviewer": "", "timecode": "", "observation": ""
+}
+```
+
+### 静音交付
+
+从已确认的需求或制作规格登记 `audio_mode` 和 `audio_agreement_source`，沿用现有回答。仅约定静音时填 `silent` 并保存消息或规格出处；“不用旁白”“不加 BGM”分别保留其他约定声音。若同项目另交静音版，在项目的 `audio_variants` 中登记该版本，例如 `{"展台版":{"mode":"silent","source":"已确认的展台规格第 2 条"}}`，仅对应样段或导出项填 `audio_variant: 展台版`。制作方不可仅改导出项就改变原需求。
+
+`show-sample`、`full`、`deliver` 会为相应的静音文件调用 FFprobe / FFmpeg。合法输入是有画面且无音轨，或所有音轨从头至尾解码后均为数字静音。任一轨、任一声道出现非零信号都暂停，让制作方检查残留声音；检测器不可用、音轨为空包或无法解码也保留待验。工具已随制作软件安装但未加入 PATH 时，可在阶段命令末尾传入 `--ffmpeg 路径 --ffprobe 路径`。
+
+## 预览确认记录
+
+- **发给用户时**，为每个实际展示的静态候选或可播放样段生成一条凭据。例如运行 `python3 scripts/preview_receipt.py project.json previews/B.png style-v1`。它输出路径、版本和文件 SHA-256。文件路径相对项目记录。将本轮真正发出的各项保存至对应阶段的 `shown_previews`；采用独立文件名，发送后保留原件。重发时清空该阶段旧的 `approved_preview`、`user_reply` 并将 `decision` 改为 `pending`。
+- **收到回复时**，例如同时发 A、B 后用户说“选 B”，从已展示列表复制 B 的整条凭据到 `approved_preview`，将其路径、版本填入阶段的 `file`、`version`，登记用户原话和 `decision: approved`。如果回复无法对应具体候选，再询问一次。不得在收到回复时用磁盘现状补造展示凭据。
+- **开始样段时**，将已批静态凭据复制到 `gates.sample.style_source`。更换视觉后须按新方向重新制作样段并确认。只重导样段时，重新自审、发送和确认该样段。内部自审和用户确认独立记录。
+- **接续旧项目时**，缺少展示凭据就重发当前预览并等确认。不得用今天的文件指纹追认历史回复。
 
 ## 运行媒体检查
 
