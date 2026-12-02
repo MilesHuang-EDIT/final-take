@@ -1,21 +1,126 @@
 {
   "template_only": true,
-  "project": {"name": "填写项目名", "width": 1920, "height": 1080, "fps": {"num": 30, "den": 1}, "duration_frames": 300},
+  "project": {
+    "name": "填写项目名",
+    "width": 1920,
+    "height": 1080,
+    "fps": {
+      "num": 30,
+      "den": 1
+    },
+    "duration_frames": 300
+  },
   "route": "talking_head",
-  "primary_tool": "agent_motion",
-  "deliverables": ["mp4", "jianying_draft"],
-  "style": {"fonts": [], "tokens": {}, "preview_images": [], "approval_or_autonomy": "pending"},
-  "dependencies": {"openmotion": {"entrypoint": "", "version": "", "status": "not_selected"}, "agent_motion": {"entrypoint": "", "version": "", "status": "not_checked"}, "video_shotcraft": {"entrypoint": "", "version": "", "status": "not_checked"}, "sound_effects": {"entrypoint": "", "version": "", "status": "not_selected"}},
+  "primary_tool": null,
+  "deliverables": [
+    "mp4",
+    "jianying_draft"
+  ],
+  "style": {
+    "fonts": [],
+    "tokens": {},
+    "preview_images": []
+  },
+  "dependencies": {
+    "openmotion": {
+      "entrypoint": "",
+      "version": "",
+      "status": "not_selected"
+    },
+    "agent_motion": {
+      "entrypoint": "",
+      "version": "",
+      "status": "not_checked"
+    },
+    "video_shotcraft": {
+      "entrypoint": "",
+      "version": "",
+      "status": "not_checked"
+    },
+    "sound_effects": {
+      "entrypoint": "",
+      "version": "",
+      "status": "not_selected"
+    }
+  },
   "audio_mode": "preserve_voice",
   "music_events": [],
   "sfx_cues": [],
-  "shots": [{
-    "id": "shot-001", "chapter": "01 开场", "owner": "agent_motion", "purpose": "填写语义和证据任务",
-    "target_frames": [0, 300], "sources": [], "anchors": [],
-    "shotcraft_card": null,
-    "layers": [{"role": "title", "delivery": "jianying_native_text", "source_path": "", "editable_in_jianying": ["text", "position", "keyframes"], "rerender_entry": null}],
-    "qa": {"source_preview": "pending", "native_client": "pending"}
-  }],
-  "timeline": {"organization": "native_chapter_compounds", "separate_roles": ["captions", "voice", "music", "sfx"]},
-  "verification": {"styleframes": "pending", "sample": "pending", "native_editability": "pending", "full_playback": "pending", "export_decode": "pending"}
+  "shots": [
+    {
+      "id": "shot-001",
+      "chapter": "01 开场",
+      "owner": null,
+      "purpose": "填写语义和证据任务",
+      "target_frames": [
+        0,
+        300
+      ],
+      "sources": [],
+      "anchors": [],
+      "shotcraft_card": null,
+      "layers": [
+        {
+          "role": "title",
+          "delivery": "jianying_native_text",
+          "source_path": "",
+          "editable_in_jianying": [
+            "text",
+            "position",
+            "keyframes"
+          ],
+          "rerender_entry": null
+        }
+      ],
+      "qa": {
+        "source_preview": "pending",
+        "native_client": "pending"
+      }
+    }
+  ],
+  "timeline": {
+    "organization": "native_chapter_compounds",
+    "separate_roles": [
+      "captions",
+      "voice",
+      "music",
+      "sfx"
+    ]
+  },
+  "verification": {
+    "styleframes": "pending",
+    "sample": "pending",
+    "native_editability": "pending",
+    "full_playback": "pending",
+    "export_decode": "pending"
+  },
+  "gates": {
+    "shotcraft_design_file": "",
+    "style": {
+      "file": "",
+      "version": "",
+      "shown_version": "",
+      "approved_version": "",
+      "user_reply": "",
+      "decision": "pending"
+    },
+    "sample": {
+      "file": "",
+      "version": "",
+      "shown_version": "",
+      "approved_version": "",
+      "user_reply": "",
+      "decision": "pending",
+      "style_version": ""
+    },
+    "voice": {
+      "script_file": "",
+      "language": "",
+      "voice": "",
+      "approved_proposal": null,
+      "user_reply": "",
+      "decision": "pending"
+    }
+  },
+  "reference_videos": []
 }
