@@ -14,7 +14,7 @@
 
 ## 宣传片
 
-[下载 4K 60p 定稿](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19-4K60.mp4)
+[下载宣传片](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19-4K60.mp4)
 
 https://github.com/user-attachments/assets/6b15fe0d-1243-4ee8-a19c-225699466e71
 
