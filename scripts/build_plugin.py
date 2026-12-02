@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = "0.6.1"
+VERSION = "0.7.0"
 SKILL = "video-workflow-guide"
 REPOSITORY = "https://github.com/MilesHuang-EDIT/video-workflow-guide"
 
@@ -64,10 +64,10 @@ def build(output):
 
         skill_files = [REPO / name for name in ("SKILL.md", "README.md", "LICENSE")]
         for folder, suffix in (
-            ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json")
+            ("docs", "*.png"), ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json")
         ):
             skill_files.extend(sorted((REPO / folder).glob(suffix)))
-        skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py"))
+        skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py", "check_stage.py"))
         # Keep the references next to the packaged SKILL.md so they also work offline.
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zip_file:
             for path in sorted(root.rglob("*.json")):
