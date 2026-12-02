@@ -4,11 +4,11 @@
 
 ## 在 ChatGPT 桌面版试用
 
-1. 下载并解压 [Final Take 插件包](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Plugin-v0.6.1.zip)。
+1. 下载并解压 [Final Take 插件包](https://github.com/MilesHuang-EDIT/video-workflow-guide/raw/refs/heads/main/dist/Final-Take-Plugin-v0.7.0.zip)。
 2. 在解压目录运行下面的命令，把随包附带的插件目录添加到本地 marketplace。
 
    ```sh
-   codex plugin marketplace add ./Final-Take-Plugin-v0.6.1
+   codex plugin marketplace add ./Final-Take-Plugin-v0.7.0
    ```
 
 3. 打开 ChatGPT 桌面版的插件目录，在「Final Take」来源中找到并安装 **Final Take**。如果插件目录没有立即刷新，重新打开桌面客户端。
