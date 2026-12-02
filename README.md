@@ -1,4 +1,4 @@
-# Final Take · v0.7.0
+# Final Take · v0.8.0
 
 **聊一聊，做一条视频。**
 
@@ -19,6 +19,8 @@ V19 · 1 分 03 秒 · 720p 60p 在线预览 · [下载 4K 60p 定稿](https://g
 https://github.com/user-attachments/assets/bf16b880-a43d-4b64-b7f4-e957885162ba
 
 ## 制作流程
+
+你先选静态画面，再看最关键的一段怎样动起来。每条视频由 video-shotcraft 设计镜头，OpenMotion 等工具可负责制作。样段发来前，Final Take 会先看音乐推进和动作能否配合，并检查闪字、回弹和遮挡。成片交付前，每个画幅、语言版本都要从头播到尾。
 
 ![Final Take 制作流程图。新片先确认目的、规格、素材和预览。已有片直接从指定改动开始。](docs/workflow-map.png)
 
