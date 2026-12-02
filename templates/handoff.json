@@ -43,7 +43,9 @@
       "status": "not_selected"
     }
   },
-  "audio_mode": "preserve_voice",
+  "audio_mode": null,
+  "audio_agreement_source": "",
+  "audio_variants": {},
   "music_events": [],
   "sfx_cues": [],
   "shots": [
@@ -99,20 +101,21 @@
     "style": {
       "file": "",
       "version": "",
-      "shown_version": "",
-      "approved_version": "",
       "user_reply": "",
-      "decision": "pending"
+      "decision": "pending",
+      "shown_previews": [],
+      "approved_preview": null
     },
     "sample": {
       "file": "",
       "version": "",
-      "shown_version": "",
-      "approved_version": "",
       "user_reply": "",
       "decision": "pending",
-      "style_version": "",
-      "has_bgm": null
+      "has_bgm": null,
+      "shown_previews": [],
+      "approved_preview": null,
+      "style_source": null,
+      "audio_intent": null
     },
     "voice": {
       "script_file": "",
