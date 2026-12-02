@@ -1,4 +1,4 @@
 interface:
   display_name: "Final Take"
   short_description: "从想法或素材做到成片，也能精剪口播、教程和剪映草稿，按需交付可编辑工程"
-  default_prompt: "用 $video-workflow-guide 帮我做视频，从第一个还没确定的步骤开始，每次只问当前一步。"
+  default_prompt: "用 $video-workflow-guide 帮我做视频，从第一个还没确定的步骤开始，每次只问当前一步。先确认实际静态画面，再确认可播放样段。"
