@@ -1,4 +1,4 @@
-# Final Take · v0.8.2
+# Final Take · v0.8.3
 
 **聊一聊，做一条视频。**
 
