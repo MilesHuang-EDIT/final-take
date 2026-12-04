@@ -8,9 +8,10 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = "0.8.2"
+VERSION = "0.8.3"
 SKILL = "video-workflow-guide"
-REPOSITORY = "https://github.com/MilesHuang-EDIT/video-workflow-guide"
+REPOSITORY = "https://github.com/MilesHuang-EDIT/final-take"
+ICON = Path("assets/final-take-icon.svg")
 
 
 def write_json(path, value):
@@ -33,6 +34,8 @@ def build(output):
             "category": "Productivity",
             "websiteURL": REPOSITORY,
             "brandColor": "#1E372A",
+            "composerIcon": f"./{ICON.as_posix()}",
+            "logo": f"./{ICON.as_posix()}",
             "defaultPrompt": ["用 Final Take 帮我做一条视频。先从第一个没确定的步骤开始。"],
         }
         presentation = {"interface": interface, "onboardingSkill": f"./skills/{SKILL}/SKILL.md"}
@@ -62,7 +65,7 @@ def build(output):
             }],
         })
 
-        skill_files = [REPO / name for name in ("SKILL.md", "README.md", "LICENSE")]
+        skill_files = [REPO / name for name in ("SKILL.md", "README.md", "LICENSE", ICON)]
         for folder, suffix in (
             ("docs", "*.png"), ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json")
         ):
@@ -72,6 +75,7 @@ def build(output):
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zip_file:
             for path in sorted(root.rglob("*.json")):
                 zip_file.write(path, path.relative_to(root.parent))
+            zip_file.write(REPO / ICON, (plugin / ICON).relative_to(root.parent))
             for path in skill_files:
                 target = plugin / "skills" / SKILL / path.relative_to(REPO)
                 zip_file.write(path, target.relative_to(root.parent))
