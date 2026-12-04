@@ -4,7 +4,7 @@
 
 ## 在 ChatGPT 桌面版试用
 
-1. 下载并解压 [Final Take 插件包](https://github.com/MilesHuang-EDIT/video-workflow-guide/raw/refs/heads/main/dist/Final-Take-Plugin-v0.8.2.zip)。
+1. 下载并解压 [Final Take 插件包](https://github.com/MilesHuang-EDIT/final-take/raw/refs/heads/main/dist/Final-Take-Plugin-v0.8.2.zip)。
 2. 在解压目录运行下面的命令，把随包附带的插件目录添加到本地 marketplace。
 
    ```sh
