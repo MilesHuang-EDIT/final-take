@@ -14,7 +14,7 @@
 
 ## 宣传片
 
-[下载宣传片](https://github.com/MilesHuang-EDIT/video-workflow-guide/releases/download/v0.6.1/Final-Take-Promo-V19-4K60.mp4)
+[下载宣传片](https://github.com/MilesHuang-EDIT/final-take/releases/download/v0.6.1/Final-Take-Promo-V19-4K60.mp4)
 
 https://github.com/user-attachments/assets/6b15fe0d-1243-4ee8-a19c-225699466e71
 
@@ -49,7 +49,7 @@ https://github.com/user-attachments/assets/6b15fe0d-1243-4ee8-a19c-225699466e71
 1. **安装 Final Take。** 用 Codex 桌面端可以[安装 Final Take 插件](docs/plugin.md)。用其他支持 Agent Skills 的客户端，可以[按客户端安装 Skill](docs/getting-started.md#1-怎样安装并开始)，也可以把下面这句话发给它。
 
    ```text
-   请从 https://github.com/MilesHuang-EDIT/video-workflow-guide 安装 Final Take。SKILL.md 在仓库根目录（路径 .），请按当前客户端的方式安装整个目录，目录名用 video-workflow-guide。
+   请从 https://github.com/MilesHuang-EDIT/final-take 安装 Final Take。SKILL.md 在仓库根目录（路径 .），请按当前客户端的方式安装整个目录，目录名用 video-workflow-guide。
    ```
 
 2. **说你要做什么。** 有素材就把能访问的文件或链接一起发来。下面是一句可以直接改的例子。
