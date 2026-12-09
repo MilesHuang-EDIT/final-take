@@ -15,6 +15,7 @@ class StageTests(TestCase):
         self.addCleanup(directory.cleanup)
         self.base = Path(directory.name)
         self.record = json.loads((Path(__file__).resolve().parents[1] / "templates/handoff.json").read_text())
+        self.record.pop("production_scope")
         self.record["audio_mode"] = "music_only"
         self.gates = self.record["gates"]
         (self.base / "shots.md").write_text("一镜到二镜")
@@ -171,10 +172,103 @@ class StageTests(TestCase):
         self.record["final_exports"] = [export]
         self.review(export)
         self.record["reviews"][-1]["reference_checks"] = [comparisons[1]]
-        with self.assertRaisesRegex(ValueError, "全部已采用参考"):
+        with self.assertRaisesRegex(ValueError, "全部已要求复查"):
             check(self.record, self.base, "deliver")
         self.record["reviews"][-1]["reference_checks"] = comparisons
         check(self.record, self.base, "deliver")
+
+    def test_new_production_requires_motion_example_and_actual_shotcraft_review(self):
+        sample = self.ready_sample()
+        self.record["production_scope"] = "new_video"
+        with self.assertRaisesRegex(ValueError, "第 3 步"):
+            check(self.record, self.base, "design")
+        self.gates["materials_summary"] = "已向用户展示两段素材及工作名"
+        with self.assertRaisesRegex(ValueError, "动效示例"):
+            check(self.record, self.base, "design")
+
+        url = "https://examples.invalid/demo"
+        target = "手贴到卡口，镜头展开后才看清位置"
+        self.record["reference_videos"] = [
+            dict(source=url, observations=["00:04–00:07 指向卡口"], chosen_aspects=[target],
+                 playback_target=target, decision="approved", user_reply="就选它")
+        ]
+        self.gates["motion_example"] = dict(shown_examples=[dict(source=url)], source=url,
+                                           decision="approved", user_reply="就选它")
+        with self.assertRaisesRegex(ValueError, "具体时间段和画面动作"):
+            check(self.record, self.base, "design")
+        demonstration = dict(source=url, timecode="00:04–00:07", effect=target)
+        self.gates["motion_example"].update(demonstration, shown_examples=[demonstration])
+        check(self.record, self.base, "design")
+        with self.assertRaisesRegex(ValueError, "实际文件"):
+            check(self.record, self.base, "style")
+
+        entry = self.base / "video-shotcraft" / "SKILL.md"
+        entry.parent.mkdir()
+        entry.write_text("Shotcraft test fixture")
+        recipe = self.base / "recipe.md"
+        recipe.write_text("follow the hand from wide to detail")
+        beat = dict(source=recipe.name, target="手贴近时展开右栏，再返回整体")
+        self.gates.update(shotcraft_skill_file=str(entry), shotcraft_beats=[beat])
+        with self.assertRaisesRegex(ValueError, "先展示本片分镜"):
+            check(self.record, self.base, "sample")
+        self.allow_preview("storyboard")
+        board = self.gates["storyboard"]
+        board["style_source"] = self.gates["style"]["approved_preview"].copy()
+        sample["storyboard_source"] = board["approved_preview"].copy()
+        check(self.record, self.base, "sample")
+
+        review = self.record["reviews"][-1]
+        observation = dict(timecode="00:04–00:07", observation="观察到手先触碰，右栏随后展开", status="passed")
+        review["reference_checks"] = [dict(observation, source=url, target=target)]
+        with self.assertRaisesRegex(ValueError, "Shotcraft 动作复查"):
+            check(self.record, self.base, "show-sample")
+        review["shotcraft_checks"] = [dict(observation, **beat)]
+        with self.assertRaisesRegex(ValueError, "动态 PPT"):
+            check(self.record, self.base, "show-sample")
+        review["anti_ppt"] = observation
+        check(self.record, self.base, "show-sample")
+
+        review["listening"]["status"] = "pending"
+        with self.assertRaisesRegex(ValueError, "待试听"):
+            check(self.record, self.base, "full")
+        path = self.base / "project.json"
+        path.write_text(json.dumps(self.record))
+        receipt_tool = Path(__file__).resolve().parents[1] / "scripts/preview_receipt.py"
+        result = subprocess.run([shutil.which("python3"), "-B", str(receipt_tool),
+                                 str(path), sample["file"], sample["version"], "--sample"],
+                                capture_output=True, text=True, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("待试听", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_storyboard_requires_own_approval_and_current_sample_binding(self):
+        self.allow_preview("style")
+        self.allow_preview("storyboard")
+        board = self.gates["storyboard"]
+        approved_board = board["approved_preview"].copy()
+        board.update(style_source=self.gates["style"]["approved_preview"].copy(),
+                     decision="pending", approved_preview=None, user_reply="",
+                     shown_previews=[])
+        check(self.record, self.base, "storyboard")
+        with self.assertRaisesRegex(ValueError, "看过当前分镜后明确确认"):
+            check(self.record, self.base, "sample")
+
+        board.update(decision="approved", approved_preview=approved_board, user_reply="按这版分镜")
+        with self.assertRaisesRegex(ValueError, "分镜.*展示记录"):
+            check(self.record, self.base, "sample")
+        board["shown_previews"] = [approved_board]
+        with self.assertRaisesRegex(ValueError, "样段未对应当前确认的分镜"):
+            check(self.record, self.base, "sample")
+        self.gates["sample"]["storyboard_source"] = approved_board
+        check(self.record, self.base, "sample")
+
+        (self.base / board["file"]).write_text("换了章节顺序")
+        with self.assertRaisesRegex(ValueError, "分镜.*展示记录"):
+            check(self.record, self.base, "sample")
+        updated = snapshot(self.base, board["file"], board["version"])
+        board.update(shown_previews=[updated], approved_preview=updated)
+        with self.assertRaisesRegex(ValueError, "样段未对应当前确认的分镜"):
+            check(self.record, self.base, "show-sample")
 
     def test_replacing_style_requires_showing_and_approval(self):
         self.ready_sample()
