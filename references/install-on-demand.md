@@ -7,7 +7,7 @@
 | OpenMotion | 从画面设计试做到可播放的动效样段 |
 | video-shotcraft | 所有视频的镜头、转场和动效设计必用，开始设计前检查可用性 |
 | Agent Motion | 给一段口播做跟着讲解内容出现的画面和图解 |
-| sound-effects | 给机械动作、按钮点击等配专门的声音 |
+| sound | 从 Freesound 找动作音效，也在用户明确委托时查找有合适许可的现成配乐 |
 | 剪映 | 打开或继续编辑剪映草稿，验证交付的工程 |
 
 ## 基本规则
@@ -52,9 +52,9 @@ Final Take 的安装目录名为 `video-workflow-guide`。安装与连接只针�
 
 用户要求代装时按当前客户端支持的 GitHub 安装流程执行；不静默使用浮动远端内容替换用户指定版本。实际使用时仍读取准确镜头卡、变体和 demo，不以安装完成代替镜头理解。
 
-## sound-effects
+## sound
 
-本片确实需要制作或调整动作音效时，使用 [Barty-Bart 的 sound-effects](https://github.com/Barty-Bart/motion-graphics/blob/main/skills/sound-effects/README.md)。核对实际入口及它引用的脚本、素材清单和运行依赖。缺失时给出该官方入口，并继续可独立完成的画面工作。音效交接与验收见 [字幕、音乐与声音](motion-and-sound.md#动作音效)。
+新增或更换动作音效，以及用户明确委托查找现成配乐时，使用 [vibe-motion/sound](https://github.com/vibe-motion/sound)。优先读取本机已装的 `sound/SKILL.md`，检查同目录的 `scripts/sfx.py`、Python 3 和 Freesound 连通性。用脚本的实际路径运行。缺失时给出可复制的安装请求「请把 https://github.com/vibe-motion/sound 安装到当前客户端的 Skill 目录，检查入口和搜索脚本」。缺失或网络受阻时，记录待配的动作或配乐，并继续可独立完成的画面工作。详见[配乐来源与节奏分析](motion-and-sound.md#配乐来源与节奏分析)和[动作音效](motion-and-sound.md#动作音效)。
 
 ## 剪映及其他依赖
 
