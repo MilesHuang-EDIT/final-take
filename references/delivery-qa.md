@@ -11,6 +11,10 @@
 
 **送动态样段前**，用同一版本检查三个方面。① 有 BGM 时关闭新增动作音效，保留配乐，正常速度连看主要推进的前后，核对蓄势、结果显露及停留。② 静音看一次，检查焦点、动作因果、遮挡和字幕。③ 打开约定的最终混音，带前后镜连续看，核对鼓点、剪接、口播清晰度与阅读时间。使用静音方案时按静音导出播放，未采用音乐时跳过音乐专项。每个问题落实到具体时间码和可见现象。
 
+**采用参考片或选中的推荐示例时，回查用户认可的观感。** 用镜头表里的预期变化对照实际导出，正常速度连着前后镜看。样段至少核对最能代表选定观感的一处，整片的每个交付版本核对全部已采用参考的目标。比如「先看清一张，后拉才依次露出其余三张」，就检查拉远前有几张、拉远中谁先出现、最后停在哪里。提前露出或动作顺序变了，修正后重导复看。
+
+有 playback_target 的参考，在当前文件的 reviews 项内添加 reference_checks。每条以 source、target 对应同一条参考的 source、playback_target，再记 timecode（本片时间段）、observation（实际看到或听到的变化）、status（复看符合才填 passed）。无法播放、效果未做出或只有导出规格时保留待验。复查在后台完成，沿用同一动态样段确认。
+
 **交成片前**，从头到尾正常速度播放实际导出文件。按每个交付画幅、语言和不同剪辑版分别记录；核对段落强弱、整片转场重复、片尾停留以及下表各项。对高风险接点再逐帧查看，修后重新导出并复看修改处及相邻镜头，最后完整播放交付文件。
 
 | 必查 | 重点看哪里 |
@@ -34,6 +38,7 @@
   "file": "preview-v2.mp4", "version": "v2", "sha256": "",
   "checks": {"playback":"pending","creative":"pending","motion":"pending","text":"pending","audio_technical":"pending","music_energy":"pending"},
   "listening": {"status":"pending","method":"","evidence_file":"","coverage":"","sha256":"","reviewer":"","timecode":"","observation":""},
+  "reference_checks": [],
   "notes": ""
 }
 ```
