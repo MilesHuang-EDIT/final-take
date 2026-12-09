@@ -53,6 +53,27 @@ def verify_audition(base, listening, digest):
         raise ValueError(pending + "，声音分类结果只能用于技术分析")
 
 
+
+def verify_reference_playback(review, targets, *, require_all):
+    if not targets:
+        return
+    comparisons = review.get("reference_checks")
+    if not isinstance(comparisons, list) or not comparisons:
+        raise ValueError("缺少本版实际播放的参考观感复查")
+    checked = set()
+    for entry in comparisons:
+        key = (entry.get("source"), entry.get("target"))
+        has_observation = all(
+            isinstance(entry.get(field), str) and entry[field].strip()
+            for field in ("timecode", "observation")
+        )
+        if key not in targets or not has_observation or entry.get("status") != "passed":
+            raise ValueError("参考观感待验：请核对选定目标、时间段和本版播放结果")
+        checked.add(key)
+    if require_all and checked != targets:
+        raise ValueError("参考观感待验：成片须覆盖全部已采用参考的目标")
+
+
 def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
     gates = record["gates"]
 
@@ -75,7 +96,7 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
                 f"{name} 当前文件与用户确认的预览不一致，请重新确认")
         return current
 
-    def reviewed(item):
+    def reviewed(item, *, full_export=False):
         current = snapshot(base, item["file"], item["version"])
         matches = [r for r in record.get("reviews", [])
                    if r.get("file") == item["file"] and r.get("version") == item["version"]]
@@ -86,6 +107,7 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
         results = review.get("checks", {})
         for field in ("playback", "creative", "motion", "text"):
             require(results.get(field) == "passed", f"自审未通过：{field}")
+        verify_reference_playback(review, reference_targets, require_all=full_export)
         require(type(item.get("has_bgm")) is bool, "请登记本版是否使用 BGM")
         sound = item.get("audio_intent")
         require(sound in ("audible", "silent"), "请登记有声或约定静音；无配乐的口播仍是有声")
@@ -123,10 +145,16 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
 
     refs = record["reference_videos"]
     require(isinstance(refs, list), "请盘点本次提供的所有参考视频")
+    reference_targets = set()
     for ref in refs:
         require(ref["source"] and ref["observations"] and ref["chosen_aspects"],
                 "请先看片并确认用户希望借鉴的具体内容，可明确选择自由设计")
         approved(ref)
+        if "playback_target" in ref:
+            require(all(isinstance(ref.get(key), str) and ref[key].strip()
+                        for key in ("source", "playback_target")),
+                    "请登记参考来源及可在本片播放时观察的目标")
+            reference_targets.add((ref["source"], ref["playback_target"]))
     if stage == "design":
         return
     artifact(base, gates["shotcraft_design_file"])
@@ -142,7 +170,7 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
         exports = record.get("final_exports")
         require(isinstance(exports, list) and exports, "请登记每个交付画幅和语言的导出文件")
         for item in exports:
-            reviewed(item)
+            reviewed(item, full_export=True)
 
 
 if __name__ == "__main__":
