@@ -134,6 +134,48 @@ class StageTests(TestCase):
         check(self.record, self.base, "full")
         return sample
 
+    def test_reference_playback_requires_observations_on_the_current_export(self):
+        self.ready_sample()
+        sources = (
+            ("uploaded.mp4", "后拉过程中其他三章依次出现"),
+            ("recommended-demo.mp4", "结果先看清，说明文字随后出现"),
+        )
+        self.record["reference_videos"] = [
+            dict(source=source, observations=["00:01–00:05"], chosen_aspects=[target],
+                 playback_target=target, decision="approved", user_reply="就是这个感觉")
+            for source, target in sources
+        ]
+        sample_review = self.record["reviews"][-1]
+        with self.assertRaisesRegex(ValueError, "参考观感复查"):
+            check(self.record, self.base, "show-sample")
+
+        comparisons = [
+            dict(source=source, target=target, timecode="00:03–00:07",
+                 observation=target, status="passed")
+            for source, target in sources
+        ]
+        sample_review["reference_checks"] = [dict(comparisons[1], status="pending")]
+        with self.assertRaisesRegex(ValueError, "参考观感待验"):
+            check(self.record, self.base, "show-sample")
+        sample_review["reference_checks"] = [dict(comparisons[1], target="旧目标")]
+        with self.assertRaisesRegex(ValueError, "参考观感待验"):
+            check(self.record, self.base, "show-sample")
+        sample_review["reference_checks"] = [dict(comparisons[1], observation="")]
+        with self.assertRaisesRegex(ValueError, "参考观感待验"):
+            check(self.record, self.base, "show-sample")
+        sample_review["reference_checks"] = [comparisons[1]]
+        check(self.record, self.base, "show-sample")
+
+        export = dict(file="final", version="v1")
+        (self.base / "final").write_text("final test fixture")
+        self.record["final_exports"] = [export]
+        self.review(export)
+        self.record["reviews"][-1]["reference_checks"] = [comparisons[1]]
+        with self.assertRaisesRegex(ValueError, "全部已采用参考"):
+            check(self.record, self.base, "deliver")
+        self.record["reviews"][-1]["reference_checks"] = comparisons
+        check(self.record, self.base, "deliver")
+
     def test_replacing_style_requires_showing_and_approval(self):
         self.ready_sample()
         (self.base / "style").write_text("replacement")
