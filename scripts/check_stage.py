@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 if __package__:
     from .check_export import verify_silent_export
@@ -53,47 +54,56 @@ def verify_audition(base, listening, digest):
         raise ValueError(pending + "，声音分类结果只能用于技术分析")
 
 
+def observed(entry):
+    return isinstance(entry, dict) and all(
+        isinstance(entry.get(field), str) and entry[field].strip()
+        for field in ("timecode", "observation")
+    )
 
-def verify_reference_playback(review, targets, *, require_all):
+
+def verify_playback(review, field, targets, required, label):
     if not targets:
         return
-    comparisons = review.get("reference_checks")
-    if not isinstance(comparisons, list) or not comparisons:
-        raise ValueError("缺少本版实际播放的参考观感复查")
+    rows = review.get(field)
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"缺少本版实际播放的{label}复查")
     checked = set()
-    for entry in comparisons:
-        key = (entry.get("source"), entry.get("target"))
-        has_observation = all(
-            isinstance(entry.get(field), str) and entry[field].strip()
-            for field in ("timecode", "observation")
-        )
-        if key not in targets or not has_observation or entry.get("status") != "passed":
-            raise ValueError("参考观感待验：请核对选定目标、时间段和本版播放结果")
+    for row in rows:
+        if not observed(row):
+            raise ValueError(f"{label}待验：请记录本版时间段和播放观察")
+        key = (row.get("source"), row.get("target"))
+        if key not in targets or row.get("status") != "passed":
+            raise ValueError(f"{label}待验：请核对选定目标和本版播放结果")
         checked.add(key)
-    if require_all and checked != targets:
-        raise ValueError("参考观感待验：成片须覆盖全部已采用参考的目标")
+    if not required.issubset(checked):
+        raise ValueError(f"{label}待验：请覆盖全部已要求复查的目标")
 
 
 def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
     gates = record["gates"]
+    scope = record.get("production_scope")
+    if scope not in (None, "new_video", "new_packaging", "targeted_edit"):
+        raise ValueError("请选择有效的制作范围")
+    creative_production = scope in ("new_video", "new_packaging")
 
     def require(condition, message):
         if not condition:
             raise ValueError(message)
 
-    def approved(item):
+    def approved(item, subject="本阶段内容"):
         require(item.get("decision") == "approved" and item.get("user_reply", "").strip(),
-                "等待用户在看过本阶段内容后明确确认")
+                f"等待用户在看过{subject}后明确确认")
 
     def preview(name):
         item = gates[name]
-        approved(item)
+        label = "分镜" if name == "storyboard" else name
+        approved(item, "当前分镜" if name == "storyboard" else "本阶段内容")
         current = snapshot(base, item["file"], item["version"])
         shown = item.get("shown_previews")
         require(isinstance(shown, list) and current in shown,
-                f"{name} 缺少与当前文件一致的展示记录，请重新展示并等用户选择")
+                f"{label} 缺少与当前文件一致的展示记录，请重新展示并等用户选择")
         require(item.get("approved_preview") == current,
-                f"{name} 当前文件与用户确认的预览不一致，请重新确认")
+                f"{label} 当前文件与用户确认的预览不一致，请重新确认")
         return current
 
     def reviewed(item, *, full_export=False):
@@ -107,7 +117,14 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
         results = review.get("checks", {})
         for field in ("playback", "creative", "motion", "text"):
             require(results.get(field) == "passed", f"自审未通过：{field}")
-        verify_reference_playback(review, reference_targets, require_all=full_export)
+        verify_playback(review, "reference_checks", reference_targets,
+                        reference_targets if full_export else selected_example_targets, "参考观感")
+        verify_playback(review, "shotcraft_checks", shotcraft_targets,
+                        shotcraft_targets if full_export else set(), "Shotcraft 动作")
+        if creative_production:
+            anti_ppt = review.get("anti_ppt")
+            require(observed(anti_ppt) and anti_ppt.get("status") == "passed",
+                    "动态 PPT 自审待验：记录实际导出中动作怎样推进信息")
         require(type(item.get("has_bgm")) is bool, "请登记本版是否使用 BGM")
         sound = item.get("audio_intent")
         require(sound in ("audible", "silent"), "请登记有声或约定静音；无配乐的口播仍是有声")
@@ -155,12 +172,62 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
                         for key in ("source", "playback_target")),
                     "请登记参考来源及可在本片播放时观察的目标")
             reference_targets.add((ref["source"], ref["playback_target"]))
+    selected_example_targets = set()
+    if creative_production:
+        require(isinstance(gates.get("materials_summary"), str) and gates["materials_summary"].strip(),
+                "请先向用户交代第 3 步素材盘点的结果")
+        example = gates.get("motion_example") or {}
+        fields = ("source", "timecode", "effect")
+        selection = {field: example.get(field) for field in fields}
+        require(all(isinstance(value, str) and value.strip() for value in selection.values()),
+                "请先选定一个可播放的动效示例，注明具体时间段和画面动作")
+        source = selection["source"]
+        address = urlsplit(source)
+        shown = example.get("shown_examples")
+        require(address.scheme in ("https", "http") and address.netloc
+                and isinstance(shown, list)
+                and any(isinstance(candidate, dict)
+                        and all(candidate.get(field) == selection[field] for field in fields)
+                        for candidate in shown),
+                "请先展示所选动效示例及其时间段和动作")
+        approved(example, "当前动效示例")
+        selected_example_targets = {
+            (source, ref["playback_target"]) for ref in refs
+            if ref["source"] == source and ref.get("playback_target")
+            and isinstance(ref["chosen_aspects"], list) and selection["effect"] in ref["chosen_aspects"]
+        }
+        require(selected_example_targets,
+                "请记录所选动效在本片的播放目标，并沿用已确认的具体动作")
+
     if stage == "design":
         return
     artifact(base, gates["shotcraft_design_file"])
+    shotcraft_targets = set()
+    if creative_production:
+        entry = artifact(base, gates.get("shotcraft_skill_file"))
+        require(entry.name == "SKILL.md" and "video-shotcraft" in entry.parts,
+                "请登记实际执行的 video-shotcraft 入口")
+        beats = gates.get("shotcraft_beats")
+        require(isinstance(beats, list) and beats, "请登记 Shotcraft 设计的关键镜头动作")
+        for beat in beats:
+            source = beat.get("source")
+            target = beat.get("target")
+            artifact(base, source)
+            require(isinstance(target, str) and target.strip(),
+                    "请写明 Shotcraft 配方在本片中可观察的动作")
+            shotcraft_targets.add((source, target))
     if stage == "style":
         return
     style = preview("style")
+    storyboard_gate = gates.get("storyboard") or {}
+    if creative_production or stage == "storyboard" or storyboard_gate.get("file"):
+        require(storyboard_gate.get("file"), "请先展示本片分镜并与用户核对")
+        require(storyboard_gate.get("style_source") == style, "分镜未对应当前确认的静态画面")
+        if stage == "storyboard":
+            snapshot(base, storyboard_gate["file"], storyboard_gate.get("version"))
+            return
+        storyboard = preview("storyboard")
+        require(gates["sample"].get("storyboard_source") == storyboard, "样段未对应当前确认的分镜")
     if stage in ("show-sample", "full", "deliver"):
         require(gates["sample"].get("style_source") == style, "样段未对应当前视觉版本")
         reviewed(gates["sample"])
@@ -176,7 +243,7 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", type=Path)
-    parser.add_argument("stage", choices=("design", "style", "sample", "show-sample", "full", "deliver", "voice"))
+    parser.add_argument("stage", choices=("design", "style", "storyboard", "sample", "show-sample", "full", "deliver", "voice"))
     parser.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable for silence verification")
     parser.add_argument("--ffprobe", default="ffprobe", help="FFprobe executable for silence verification")
     args = parser.parse_args()
