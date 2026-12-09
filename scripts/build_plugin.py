@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = "0.8.3"
+VERSION = "0.8.4"
 SKILL = "video-workflow-guide"
 REPOSITORY = "https://github.com/MilesHuang-EDIT/final-take"
 ICON = Path("assets/final-take-icon.svg")
