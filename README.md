@@ -1,16 +1,42 @@
-# Final Take · v0.8.8
+# Final Take · v0.8.9
 
 **聊一聊，做一条视频。**
 
 告诉 Final Take 你想做什么。它会一步步和你确认，先给你看画面方案和一小段试做视频，满意后再做成片。已经录好的口播、教程或剪映草稿也可以接着改。
 
-**[开始做第一条视频](#三步开始)** · [浏览风格参考库](references/style-library.md) · [观看宣传片](#宣传片)
+**[开始做第一条视频](#三步开始)** · [看动效示例](#动效示例预览) · [选五种画风](#画风参考库) · [观看宣传片](#宣传片)
 
 ```text
 用 Final Take 帮我做一条视频。
 ```
 
 安装后就可以复制这句话试试。Final Take 会先问你想做什么，一次只问一步。有素材可以一起发。
+
+## 动效示例预览
+
+同一份素材里，光、胶卷和文字分别能帮观众看懂什么？点开[四个示例的用法](references/motion-examples.md)，可以看到每个主动作、辅助动作和适合复用的场景。
+
+| G01 · 蓝光引向 ETH0 | G02 · 胶卷里的三格抓取 |
+| --- | --- |
+| ![柔和蓝光沿机身滑到 ETH0 网口](assets/motion-previews/g01-eth0-blue-light.gif) | ![胶卷逐格拆解夹爪动作，最后回到实拍](assets/motion-previews/g02-grasp-filmstrip.gif) |
+| 光停在网口，下一镜蓝色网线从同一位置插入。 | 张开、夹紧、提起各停一格，第四格接回完整抓取。 |
+
+| T04 · 字内放映 | T05 · 关键词接力 |
+| --- | --- |
+| ![镜头穿过造物二字进入硬件实拍](assets/motion-previews/t04-type-window.gif) | ![橙色下划线随着手部操作从对准移到旋紧](assets/motion-previews/t05-keyword-relay.gif) |
+| 硬件先在「造物」的笔画里出现，再铺满画面。 | 句子留在原位，阅读重音跟着手的动作走。 |
+
+## 画风参考库
+
+用[五张画风卡](references/style-library.md)选整片的配色、材质与版式。每张卡都有画风提示词、主镜头动作和全片可复用的动效。
+
+| 复古纸张拼贴 | 蓝图工程制图 | 产品爆炸拆解 |
+| --- | --- | --- |
+| ![复古纸张拼贴](assets/style-previews/retro-paper-collage.gif) | ![蓝图工程制图](assets/style-previews/engineering-blueprint.gif) | ![产品爆炸拆解](assets/style-previews/product-exploded-view.gif) |
+
+| 纸面编辑式数据叙事 | 玻璃拟态 UI |
+| --- | --- |
+| ![纸面编辑式数据叙事](assets/style-previews/paper-editorial-data-story.gif) | ![玻璃拟态 UI](assets/style-previews/glassmorphism-ui.gif) |
 
 ## 宣传片
 
