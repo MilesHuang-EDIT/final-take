@@ -71,7 +71,7 @@ def build(output):
         skill_files = [REPO / name for name in ("SKILL.md", "README.md", "LICENSE", ICON)]
         for folder, suffix in (
             ("docs", "*.png"), ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json"),
-            ("assets/style-previews", "*.mp4"),
+            ("assets/style-previews", "*.mp4"), ("assets/style-previews", "*.gif"),
         ):
             skill_files.extend(sorted((REPO / folder).glob(suffix)))
         skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py", "check_stage.py", "preview_receipt.py"))
