@@ -4,17 +4,17 @@
 
 ## 在 ChatGPT 桌面版试用
 
-1. 下载并解压 [Final Take 插件包](https://github.com/MilesHuang-EDIT/final-take/releases/download/v0.8.8/Final-Take-Plugin-v0.8.8.zip)。
+1. 下载并解压 [Final Take 插件包](https://github.com/MilesHuang-EDIT/final-take/releases/download/v0.8.9/Final-Take-Plugin-v0.8.9.zip)。
 2. 在解压目录运行下面的命令，把随包附带的插件目录添加到本地 marketplace。
 
    ```sh
-   codex plugin marketplace add ./Final-Take-Plugin-v0.8.8
+   codex plugin marketplace add ./Final-Take-Plugin-v0.8.9
    ```
 
 3. 打开 ChatGPT 桌面版的插件目录，在「Final Take」来源中找到并安装 **Final Take**。如果插件目录没有立即刷新，重新打开桌面客户端。
 4. 新开聊天，选中 Final Take，发送「用 Final Take 帮我做一条视频」。首次设置也可以从插件的设置入口开始。没有提供制作目标时，预期先看到「第 1 步 / 共 4 步」和一条目的问题。
 
-想先看片时，选插件里的「打开 Final Take 风格参考库，给我看五张风格卡和动态预览」，也可以直接发送这句话。五支 MP4 随插件提供。[查看风格参考库](../references/style-library.md)
+想先看片时，选插件里的「打开 Final Take 风格参考库，给我看五张风格卡和动态预览」，也可以直接发送这句话。五张画风卡和四个动效示例都随包提供，可离线查看 GIF。想挑镜头动作时，说「给我看 Final Take 的图形和文字动效示例」。[查看四个动效示例](../references/motion-examples.md) · [查看风格参考库](../references/style-library.md)
 
 如果已添加过旧版的 `final-take` 本地 marketplace 路径，升级时先用 `codex plugin marketplace remove final-take` 移除旧目录登记，再添加上面的新版目录并安装。
 
