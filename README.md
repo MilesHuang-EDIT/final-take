@@ -1,10 +1,10 @@
-# Final Take · v0.8.7
+# Final Take · v0.8.8
 
 **聊一聊，做一条视频。**
 
 告诉 Final Take 你想做什么。它会一步步和你确认，先给你看画面方案和一小段试做视频，满意后再做成片。已经录好的口播、教程或剪映草稿也可以接着改。
 
-**[开始做第一条视频](#三步开始)** · [观看宣传片](#宣传片)
+**[开始做第一条视频](#三步开始)** · [浏览风格参考库](references/style-library.md) · [观看宣传片](#宣传片)
 
 ```text
 用 Final Take 帮我做一条视频。
@@ -91,6 +91,7 @@ https://github.com/user-attachments/assets/6b15fe0d-1243-4ee8-a19c-225699466e71
 ## 更多说明
 
 - [第一次使用](docs/getting-started.md) 汇总入门示例、素材准备、逐步确认、修改反馈和常见问题。
+- [风格参考库](references/style-library.md) 提供五个可播放的画风样片及对应的提示词、主镜头和全片可复用动作。
 - [按需安装入口](references/install-on-demand.md) 适用于会话明确提示缺工具时。
 - [工作流程](references/workflow-guide.md)、[已有视频精剪](references/editing-workflow.md) 和 [交付验收](references/delivery-qa.md) 是详细的执行参考。
 
