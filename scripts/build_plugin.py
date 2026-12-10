@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = "0.8.7"
+VERSION = "0.8.8"
 SKILL = "video-workflow-guide"
 REPOSITORY = "https://github.com/MilesHuang-EDIT/final-take"
 ICON = Path("assets/final-take-icon.svg")
@@ -36,7 +36,10 @@ def build(output):
             "brandColor": "#1E372A",
             "composerIcon": f"./{ICON.as_posix()}",
             "logo": f"./{ICON.as_posix()}",
-            "defaultPrompt": ["用 Final Take 帮我做一条视频。先从第一个没确定的步骤开始。"],
+            "defaultPrompt": [
+                "用 Final Take 帮我做一条视频。先从第一个没确定的步骤开始。",
+                "打开 Final Take 风格参考库，给我看五张风格卡和动态预览。",
+            ],
         }
         presentation = {"interface": interface, "onboardingSkill": f"./skills/{SKILL}/SKILL.md"}
         identity = {
@@ -67,7 +70,8 @@ def build(output):
 
         skill_files = [REPO / name for name in ("SKILL.md", "README.md", "LICENSE", ICON)]
         for folder, suffix in (
-            ("docs", "*.png"), ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json")
+            ("docs", "*.png"), ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json"),
+            ("assets/style-previews", "*.mp4"),
         ):
             skill_files.extend(sorted((REPO / folder).glob(suffix)))
         skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py", "check_stage.py", "preview_receipt.py"))
