@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = "0.8.9"
+VERSION = "0.9.0"
 SKILL = "video-workflow-guide"
 REPOSITORY = "https://github.com/MilesHuang-EDIT/final-take"
 ICON = Path("assets/final-take-icon.svg")
@@ -29,7 +29,7 @@ def build(output):
         interface = {
             "displayName": "Final Take",
             "shortDescription": "聊一聊，做一条视频",
-            "longDescription": "从想法或素材开始，逐步确定目标、规格、素材和预览，再做到成片。",
+            "longDescription": "从想法或素材做到成片。可用本地 Qwen3-TTS 制作中英文旁白，先听试音，再看有声样段。",
             "developerName": "MilesHuang-EDIT",
             "category": "Productivity",
             "websiteURL": REPOSITORY,
@@ -46,7 +46,7 @@ def build(output):
         identity = {
             "name": "final-take",
             "version": VERSION,
-            "description": "Guide a new video from brief to preview and delivery, or edit an existing project.",
+            "description": "Plan, edit and review video projects with optional local Chinese and English narration.",
             "repository": REPOSITORY,
             "license": "MIT",
         }
@@ -75,7 +75,7 @@ def build(output):
             ("assets/style-previews", "*.gif"), ("assets/motion-previews", "*.gif"),
         ):
             skill_files.extend(sorted((REPO / folder).glob(suffix)))
-        skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py", "check_stage.py", "preview_receipt.py"))
+        skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py", "check_stage.py", "preview_receipt.py", "voice_manifest.py", "voiceover.py", "qwen_engine.py"))
         # Keep the references next to the packaged SKILL.md so they also work offline.
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zip_file:
             for path in sorted(root.rglob("*.json")):

@@ -79,7 +79,7 @@ def verify_playback(review, field, targets, required, label):
         raise ValueError(f"{label}待验：请覆盖全部已要求复查的目标")
 
 
-def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
+def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe", *, rendering=None):
     gates = record["gates"]
     scope = record.get("production_scope")
     if scope not in (None, "new_video", "new_packaging", "targeted_edit"):
@@ -114,6 +114,8 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
         review = matches[0]
         require(review.get("sha256") == current["sha256"], "文件内容变更，请复看本次导出")
         require(review.get("notes", "").strip(), "请记录时间码、观看范围和复看结果")
+        if item.get("voice_inputs") or review.get("voice_inputs"):
+            require(item.get("voice_inputs") == review.get("voice_inputs"), "请对当前合成旁白和导出文件一起复审")
         results = review.get("checks", {})
         for field in ("playback", "creative", "motion", "text"):
             require(results.get(field) == "passed", f"自审未通过：{field}")
@@ -151,13 +153,37 @@ def check(record, base, stage, ffmpeg="ffmpeg", ffprobe="ffprobe"):
         expected = "passed" if item["has_bgm"] else "no_bgm"
         require(results.get("music_energy") == expected, "音乐推进尚待核对")
 
+    if __package__:
+        from .voice_manifest import validate_stage
+    else:
+        from voice_manifest import validate_stage
+    voiceover = record.get("voiceover", {})
+    require(isinstance(voiceover, dict) and type(voiceover.get("active", False)) is bool,
+            "请核对 voiceover 记录，active 应为布尔值")
+
+    # v0.8.9 stored one proposal, without per-track inputs. Keep rechecking it
+    # after synthesis, but leave projects that only supplied recordings alone.
+    if stage in ("voice", "sample", "show-sample", "full", "deliver"):
+        item = gates.get("voice") or {}
+        require(isinstance(item, dict), "旧版旁白记录格式错误")
+        registered = (item.get("decision") == "approved"
+                      or item.get("approved_proposal") is not None
+                      or all(item.get(key) for key in ("script_file", "language", "voice")))
+        if voiceover.get("active"):
+            require(not registered, "新旧旁白方案同时启用，请先归档原记录，再迁移或清空旧版 gates.voice 合成方案")
+        elif stage == "voice" or registered:
+            approved(item, "旁白合成方案")
+            script = artifact(base, item.get("script_file"))
+            proposal = {"language": item.get("language"), "voice": item.get("voice"),
+                        "script_sha256": hashlib.sha256(script.read_bytes()).hexdigest()}
+            require(all(isinstance(value, str) and value.strip() for value in proposal.values())
+                    and item.get("approved_proposal") == proposal,
+                    "稿件、语言或声音与用户确认的方案不符")
+    if rendering is None:
+        validate_stage(record, base, stage)
+    else:
+        validate_stage(record, base, stage, rendering=rendering)
     if stage == "voice":
-        item = gates["voice"]
-        approved(item)
-        proposal = {"language": item["language"], "voice": item["voice"],
-                    "script_sha256": hashlib.sha256(artifact(base, item["script_file"]).read_bytes()).hexdigest()}
-        require(all(proposal.values()) and item["approved_proposal"] == proposal,
-                "稿件、语言或声音与用户确认的方案不符")
         return
 
     refs = record["reference_videos"]
