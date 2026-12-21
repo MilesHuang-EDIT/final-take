@@ -47,6 +47,11 @@
   "audio_mode": null,
   "audio_agreement_source": "",
   "audio_variants": {},
+  "voiceover": {
+    "active": false,
+    "tracks": {},
+    "trials": {}
+  },
   "music_events": [],
   "sfx_cues": [],
   "shots": [
@@ -137,6 +142,7 @@
       "approved_preview": null,
       "style_source": null,
       "storyboard_source": null,
+      "voice_inputs": {},
       "audio_intent": null
     },
     "voice": {
