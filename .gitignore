@@ -1,0 +1,5 @@
+/voice-preferences.local.json
+/voice-runtime.local.json
+__pycache__/
+*.pyc
+.DS_Store
