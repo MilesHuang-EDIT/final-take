@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -72,7 +73,7 @@ def build(output):
         skill_files = [REPO / name for name in ("SKILL.md", "README.md", "LICENSE", ICON)]
         for folder, suffix in (
             ("docs", "*.png"), ("agents", "*.yaml"), ("docs", "*.md"), ("references", "*.md"), ("templates", "*.json"),
-            ("assets/style-previews", "*.gif"), ("assets/motion-previews", "*.gif"),
+            ("assets/showcase", "*.webp"), ("assets/showcase", "*.gif"),
         ):
             skill_files.extend(sorted((REPO / folder).glob(suffix)))
         skill_files.extend(REPO / "scripts" / name for name in ("audit_draft.py", "build_plugin.py", "check_export.py", "check_stage.py", "preview_receipt.py", "voice_manifest.py", "voiceover.py", "qwen_engine.py"))
@@ -83,7 +84,17 @@ def build(output):
             zip_file.write(REPO / ICON, (plugin / ICON).relative_to(root.parent))
             for path in skill_files:
                 target = plugin / "skills" / SKILL / path.relative_to(REPO)
-                zip_file.write(path, target.relative_to(root.parent))
+                member = target.relative_to(root.parent)
+                if path.relative_to(REPO).as_posix() in {"README.md", "docs/cases.md"}:
+                    # Keep animated previews offline and link to the larger MP4s from the repository.
+                    content = re.sub(
+                        r"\]\((?:\.\./)?(assets/[\w./-]+\.mp4)(?=[?)])",
+                        rf"]({REPOSITORY}/blob/main/\1",
+                        path.read_text(encoding="utf-8"),
+                    )
+                    zip_file.writestr(member.as_posix(), content)
+                else:
+                    zip_file.write(path, member)
     return archive
 
 
