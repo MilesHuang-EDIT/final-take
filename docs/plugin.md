@@ -16,6 +16,8 @@
 
 想先看片时，选插件里的「打开 Final Take 风格参考库，给我看五张风格卡和动态预览」，也可以直接发送这句话。五张画风卡和四个动效示例都随包提供，可离线查看 GIF。想挑镜头动作时，说「给我看 Final Take 的图形和文字动效示例」。[查看四个动效示例](../references/motion-examples.md) · [查看风格参考库](../references/style-library.md)
 
+主页上的示例会随仓库更新。已发布的 v0.9.0 压缩包保留发布时的预览。要使用主页这组新预览，可以[安装仓库里的独立 Skill](getting-started.md#1-怎样安装并开始)，也可以[从仓库重建插件](#从仓库重建插件)。
+
 如果已添加过旧版的 `final-take` 本地 marketplace 路径，升级时先用 `codex plugin marketplace remove final-take` 移除旧目录登记，再添加上面的新版目录并安装。
 
 这个插件包通过本地 marketplace 安装。制作阶段根据你要做的视频调用当前环境可用的工具。如果你在使用 Claude Code、Cursor 或其他支持 Agent Skills 的主机，可以按 [第一次使用](getting-started.md#1-怎样安装并开始) 安装独立 Skill。
