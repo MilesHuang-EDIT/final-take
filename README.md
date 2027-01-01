@@ -6,63 +6,59 @@
 
 ## 宣传片
 
-https://github.com/user-attachments/assets/31695f08-de12-477d-8dda-4d38aebce574
+https://github.com/user-attachments/assets/2ce4d450-0c72-4bb6-b01d-45325952e73e
 
-**[下载 1080p 宣传片](assets/showcase/Final-Take.mp4?raw=true)** · [按时间码看剪法](docs/cases.md) · 38 秒
+**[下载 1080p 宣传片](assets/showcase/Final-Take.mp4?raw=true)** · 60 秒 · 60 帧/秒 · [按时间码看剪法](docs/cases.md#宣传片时间码)
 
-安装后，发一句话就能开始。有素材可以一起发。
-
-```text
-用 Final Take 帮我做一条视频。
-```
+打开声音，听听第 30 秒的口播。说一句「剪掉停顿，再加上中英字幕」，同一句英文从 2.4 秒缩到 1.4 秒，语速没变。
 
 ## 制作案例
 
-**手里有一段拉花，一段海浪。怎么把它们接起来？** 可以把要求分几次说，每次看完再决定下一步。
+**做一支相机短片，先试哪种片头？** 把素材发给 Final Take，先看两种画风，再决定镜头顺序。点动图可以打开带声音的片段。
 
-| 先试两种画风 | 先剪关键的 6 秒 | 改位置，再转竖屏 |
-| --- | --- | --- |
-| [![同一段浪头左右对照，勾选电影感并进入分镜](assets/showcase/choice.webp)](assets/showcase/choice.mp4) | [![镜头从咖啡杯推进奶泡，白色泡沫接上海浪和片名](assets/showcase/story.webp)](assets/showcase/story.mp4) | [![片名从中间移到左下，横版与重排片名的竖版并排](assets/showcase/formats.webp)](assets/showcase/formats.mp4) |
-| 同一个浪头，试试电影感和运动海报两种画风。 | 选电影感。推近奶泡，让最白的地方接上海浪。先看这 6 秒。 | 片名移到左下。再做一版竖屏，英文分两行，保留浪尖。 |
-
-**已经有片子了？** 把要改和要保留的部分说清楚。
-
-| 只改片名 | 让字幕跟上动作 |
+| 同一台相机，两版片头 | 换个开场，试剪五秒 |
 | --- | --- |
-| [![耳机继续旋转，主标题改成听见细节，副标题不动](assets/showcase/retype.webp)](assets/showcase/retype.mp4) | [![注奶和拉花依照画面中的操作先后高亮](assets/showcase/subtitle.webp)](assets/showcase/subtitle.mp4) |
-| 把「深夜电台」换成「听见细节」，耳机镜头和副标题都保留。 | 字幕写「先注奶，再拉花」。手做到哪一步，就高亮哪个词。 |
+| [![《追光》的电影片名与科技海报并排展示](assets/showcase/choice.webp)](assets/showcase/choice.mp4) | [![把拨盘特写移到分镜第一格，接着试剪拨盘、镜片和整机](assets/showcase/story.webp)](assets/showcase/story.mp4) |
+| 给《追光》试个电影片名。再试试科技海报。两版放一起。 | 选电影感。机身特写放最前面，先试剪五秒。 |
 
-[查看五条完整指令与效果说明](docs/cases.md#五条可以直接改的指令)
+**已有视频也可以接着改。** 说出要动的地方，以及希望保留的细节。
+
+| 精剪口播，加双语字幕 | 改副标题，转竖屏 | 交付成片和草稿 |
+| --- | --- | --- |
+| [![英文口播剪掉一秒停顿，同步显示中英字幕](assets/showcase/retype.webp)](assets/showcase/retype.mp4) | [![副标题改成听见细节，竖版保留完整耳机](assets/showcase/formats.webp)](assets/showcase/formats.mp4) | [![MP4 成片与可编辑的剪映时间线并排演示](assets/showcase/subtitle.webp)](assets/showcase/subtitle.mp4) |
+| 身份条往右挪，别挡麦克风。剪掉停顿，再加上中英字幕。 | 副标题改成「听见细节」。再出个竖版，耳机要留全。 | 成片和剪映草稿都要，后面我还要改字幕。 |
+
+[查看五组指令和效果说明](docs/cases.md#五条可以直接改的指令)
 
 ## 动效示例预览
 
 选一个动作，告诉 Final Take 它应该在什么时候出现。点预览可打开单条 MP4。
 
-| G01 · 产品标注 | G02 · 调色对比 |
+| G01 · 产品标注 | G02 · 定格放大 |
 | --- | --- |
-| [![黄色耳机短暂停住，两条引线分别指向头梁与耳垫](assets/showcase/g01-product.gif)](assets/showcase/g01-product.mp4) | [![海岸公路上滑过分界线，左侧调色后，右侧为原片](assets/showcase/g02-grade.gif)](assets/showcase/g02-grade.mp4) |
-| 耳机转到正面时停一下，依次标出头梁和耳垫，再继续转。 | 用同一帧对比调色前后，分界线扫过公路和海水。 |
+| [![相机稍微推近，依次标出取景器和对焦环](assets/showcase/g01-product.gif)](assets/showcase/g01-product.mp4) | [![芯片翻到背面时停住，圆形放大镜对准右上角的触点](assets/showcase/g02-grade.gif)](assets/showcase/g02-grade.mp4) |
+| 整机停一下，用两条引线标出取景器和对焦环。 | 翻到背面，停。放大右上角的触点。 |
 
 | T04 · 访谈人物条 | T05 · 章节标题 |
 | --- | --- |
-| [![人物条在受访者右侧展开，显示本期嘉宾和声音设计师](assets/showcase/t04-speaker.gif)](assets/showcase/t04-speaker.mp4) | [![牛奶入杯四个字缩成角标，下方露出拉花过程](assets/showcase/t05-chapter.gif)](assets/showcase/t05-chapter.mp4) |
-| 嘉宾出场时，在右下角放身份条。留几秒读完，再收走。 | 先打出「牛奶入杯」，再缩到左上角，让出中间的操作画面。 |
+| [![嘉宾身份条从麦克风前移到画面右侧](assets/showcase/t04-speaker.gif)](assets/showcase/t04-speaker.mp4) | [![芯片结构四个字缩成左上角标，下方出现旋转的芯片](assets/showcase/t05-chapter.gif)](assets/showcase/t05-chapter.mp4) |
+| 把「声音设计师」移到嘉宾右边，给麦克风留出空间。 | 先打出「芯片结构」，再缩到左上角，让出中间的位置给芯片。 |
 
 [查看四个动效的做法和适用场景](references/motion-examples.md)
 
 ## 画风参考库
 
-> 用 Final Take 给这段素材试试电影感和运动海报两种画风。用同一帧做对比，我想先看标题放在哪里。
+> 用 Final Take 给这段相机素材试试电影感和科技海报。两版放一起，我想先看标题放在哪里。
 
-| 电影感 | 运动海报 |
+| 电影感 | 科技海报 |
 | --- | --- |
-| [![冷蓝海浪与暖白色片名](assets/showcase/cinema.gif)](assets/showcase/cinema.mp4) | [![冲浪者和亮黄色斜体标题，底部有横向滚动的赛事信息](assets/showcase/sport.gif)](assets/showcase/sport.mp4) |
-| 保留海浪的慢节奏，用暖白色衬线字做片名。 | 粗斜体分两拍入画，把冲浪的人留在字外面。 |
+| [![宽银幕相机镜头，右侧浮现暖白色片名追光](assets/showcase/cinema.gif)](assets/showcase/cinema.mp4) | [![斜体 FOCUS 切入，描边字在后方错开移动](assets/showcase/sport.gif)](assets/showcase/sport.mp4) |
+| 先看清相机，再让「追光」在右侧轻轻升起。 | 让粗斜体分段切入，后面叠几行细描边字。 |
 
-| 极简产品 | 分步教程 | 旅行杂志 |
+| 极简产品 | 分步教程 | 作品集 |
 | --- | --- | --- |
-| [![黄色耳机在右侧旋转，左边从头戴式切换到耳垫](assets/showcase/studio.gif)](assets/showcase/studio.mp4) | [![蓝色高亮跟着拉花演示从注入牛奶移到画出花纹](assets/showcase/tutorial.gif)](assets/showcase/tutorial.mp4) | [![沿海公路和浪头交替占据米白跨页的大图位置](assets/showcase/journal.gif)](assets/showcase/journal.mp4) |
-| 产品放右边，左边只讲一个细节。 | 左边列步骤，右边放实拍，当前步骤用蓝色标出。 | 用米白留边和砖红地名，把公路和海浪排成跨页。 |
+| [![银色耳机在大字前旋转，底部副标题随之更换](assets/showcase/studio.gif)](assets/showcase/studio.mp4) | [![芯片翻转，蓝色高亮从查看正面滑到翻到背面](assets/showcase/tutorial.gif)](assets/showcase/tutorial.mp4) | [![五张素材卡片排成一行，第一张拨盘特写放大到全屏](assets/showcase/journal.gif)](assets/showcase/journal.mp4) |
+| 银色耳机放在大字前面，底部留一句短文案。 | 左边列步骤，右边演示芯片翻面，用蓝色标出当前步骤。 | 五个镜头先排开，第一张放大到全屏，接入正片。 |
 
 [打开五张画风卡，查看提示词和整片能复用的动作](references/style-library.md)
 
@@ -77,7 +73,7 @@ https://github.com/user-attachments/assets/31695f08-de12-477d-8dda-4d38aebce574
 2. **说你要做什么。** 有素材就把能访问的文件或链接一起发来。下面是一句可以直接改的例子。
 
    ```text
-   用 Final Take 做一支 30 秒的中文横版咖啡短片。我有拉花和海浪两段素材，想把奶泡接成海浪。先用我的素材试两种画风。
+   用 Final Take 做一支 30 秒的中文横版相机短片。我有拨盘、镜片和整机三段素材。先用整机镜头试两版片头，电影感和科技海报各一版。
    ```
 
    已经说清的内容会直接带入。有合适且获准使用的背景音乐，可以一起发来。没有提供时，Final Take 会问你要不要加背景音乐。脚本需要合成旁白时，会单独征求你的确认。
